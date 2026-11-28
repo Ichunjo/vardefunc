@@ -28,7 +28,13 @@ dependencies = [
 ]
 
 [dependency-groups]
-dev = ["mypy==2.4.1", "ruff==0.17.6", "vsstubs>=2.3.0", "vapoursynth-fmtconv"]
+dev = [
+    "mypy==2.4.1",
+    "ruff==0.17.6",
+    "vsstubs>=2.3.0",
+    "vapoursynth-fmtconv",
+    "vapoursynth-ffms2",
+]
 
 [project.urls]
 Homepage = "https://github.com/Ichunjo/vardefunc"
@@ -56,6 +62,7 @@ distance-dirty = "{next_version}.dev{distance}+{vcs}{rev}.dirty"
 
 [tool.uv.sources]
 vapoursynth-fmtconv = { index = "vs-wheels" }
+vapoursynth-ffms2 = { index = "vs-wheels" }
 
 [[tool.uv.index]]
 name = "pypi"
