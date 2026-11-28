@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from typing import Any, ClassVar
+from typing import Any, ClassVar, override
 
 from jetpytools import KwargsT, SPathLike
 from vskernels import Catrom, EwaLanczos, KernelLike, Placebo, Scaler, ScalerLike
@@ -33,6 +33,7 @@ class PlHermite(Placebo):
 
 
 class EwaLanczosChroma(EwaLanczos):
+    @override
     def scale(
         self,
         clip: vs.VideoNode,
@@ -90,8 +91,8 @@ def mpv_preview(
     w: int | None = None,
     h: int | None = None,
     scale: ScalerLike = ArtCNNShader.C4F16,
-    dscale: ScalerLike = PlHermite(linearize=True),
-    cscale: ScalerLike = EwaLanczos(antiring=0.6),
+    dscale: ScalerLike = PlHermite(linearize=True),  # noqa: B008
+    cscale: ScalerLike = EwaLanczos(antiring=0.6),  # noqa: B008
     dither_type: DitherType = DitherType.ORDERED,
 ) -> vs.VideoNode:
     clip = depth(clip, 16)
@@ -139,6 +140,7 @@ def mpv_preview(
     ).std.SetFrameProps(**props)
 
 
+# ruff: ignore[ERA001]
 # class MixedRescale:
 #     upscaled: vs.VideoNode
 

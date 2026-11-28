@@ -5,7 +5,7 @@ from __future__ import annotations
 from collections.abc import Callable, Mapping
 from functools import wraps
 from logging import getLogger
-from typing import TYPE_CHECKING, Any, ClassVar, Self, SupportsFloat, cast
+from typing import TYPE_CHECKING, Any, ClassVar, Self, SupportsFloat, cast, override
 
 from jetpytools import KwargsNotNone, Singleton, cachedproperty
 from vsdenoise import (
@@ -130,6 +130,7 @@ class Filter:
 
         mv: MVTools
 
+        @override
         def apply_filter(self, clip: vs.VideoNode, **kwargs: Any) -> vs.VideoNode:
             kwargs = self._bd.settings[self.setting_name] | KwargsNotNone(kwargs)
             logger.info("Applying %s with %s", self.setting_name, kwargs)
@@ -287,7 +288,7 @@ class BasedDenoise[**P, R](VSObject):
 
             chroma_denoiser = func(self)
 
-            setattr(chroma_denoiser, "__is_selected_chroma__", True)  # noqa: B010
+            setattr(chroma_denoiser, "__is_selected_chroma__", True)
 
             return chroma_denoiser
 

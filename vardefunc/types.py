@@ -3,7 +3,7 @@ from __future__ import annotations
 from collections.abc import Sequence
 from fractions import Fraction
 from os import PathLike
-from typing import Any, Self
+from typing import Any, Self, override
 
 import numpy as np
 from jetpytools import StrictRange
@@ -64,14 +64,18 @@ class DuplicateFrame(int):
     def __str__(self) -> str:
         return f"{super().__str__()} * {self.dup}"
 
+    @override
     def __add__(self, x: int) -> DuplicateFrame:
         return DuplicateFrame(self, dup=self.dup + x)
 
+    @override
     def __sub__(self, x: int) -> DuplicateFrame:
         return DuplicateFrame(self, dup=self.dup - x)
 
+    @override
     def __mul__(self, x: int) -> DuplicateFrame:
         return DuplicateFrame(self, dup=self.dup * x)
 
+    @override
     def __floordiv__(self, x: int) -> DuplicateFrame:
         return DuplicateFrame(self, dup=self.dup // x)

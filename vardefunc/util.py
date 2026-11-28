@@ -69,6 +69,7 @@ def select_frames(
     )
 
     def _select_func(n: int, clips: Sequence[vs.VideoNode], indices: np.typing.NDArray[AnyInt]) -> vs.VideoNode:
+        # ruff: ignore[ERA001]
         # index: NDArray[AnyInt] = indices[n]  # Get the index / num_frame pair
         # i_clip = int(index[0])  # Get the index
         # num = int(index[1])  # Get the num_frame
@@ -140,8 +141,7 @@ def normalise_ranges(
         if isinstance(rngs, tuple) and len(rngs) == 2:
             if isinstance(rngs[0], int) or (rngs[0] is None and isinstance(rngs[1], int)) or rngs[1] is None:
                 return [cast(tuple[int | None, int | None], rngs)]
-            else:
-                raise ValueError
+            raise ValueError
 
         if callable(rngs):
             if not num_frames:

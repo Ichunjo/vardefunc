@@ -145,7 +145,7 @@ class OCR:
 
         fps = self.clip.fps
 
-        with open(output, "w", encoding="utf-8-sig") as ass:
+        with open(output, "w", encoding="utf-8-sig") as ass:  # noqa: PTH123
             ass.write("[Events]\n")
             ass.write("Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text\n")
             for s, (e, string) in sorted(resultsd.items()):

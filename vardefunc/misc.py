@@ -349,7 +349,7 @@ def thresholding(
         if thr.clip.format != base.format:
             raise ValueError(f"thresholding: threshold {i} has a different format than base clip")
 
-    def _normalise_thr(thr: int | float | Sequence[int] | Sequence[float], num_planes: int) -> list[int | float]:
+    def _normalise_thr(thr: float | Sequence[int] | Sequence[float], num_planes: int) -> list[int | float]:
         thr = [thr] if isinstance(thr, (float, int)) else thr
         return (list(thr) + [thr[-1]] * (num_planes - len(thr)))[:num_planes]
 
@@ -605,8 +605,7 @@ def get_chroma_shift(src_h: int, dst_h: int, aspect_ratio: float = 16 / 9) -> fl
     dst_w = get_w(dst_h, aspect_ratio)
 
     ch_shift = 0.25 - 0.25 * (src_w / dst_w)
-    ch_shift = float(round(ch_shift, 5))
-    return ch_shift
+    return float(round(ch_shift, 5))
 
 
 def get_bicubic_params(cubic_filter: str) -> tuple[float, float]:
