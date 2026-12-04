@@ -34,7 +34,7 @@ dev = [
     "vsstubs>=2.3.0",
     "vapoursynth-fmtconv",
     "vapoursynth-ffms2",
-    "pyrefly==1.5.0",
+    "pyrefly==1.5.2",
 ]
 
 [project.urls]
