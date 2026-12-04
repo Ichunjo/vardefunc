@@ -37,6 +37,6 @@ jobs:
         if: success() || (failure() && steps.ruff_check.conclusion == 'failure')
         run: uv run ruff format --check --diff
 
-      - name: Running mypy
+      - name: Running Pyrefly
         if: success() || (failure() && (steps.ruff_check.conclusion == 'failure' || steps.ruff_format.conclusion == 'failure'))
-        run: uv run mypy vardefunc
+        run: uv run pyrefly check vardefunc
