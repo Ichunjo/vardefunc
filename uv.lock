@@ -490,6 +490,15 @@ wheels = [
 ]
 
 [[package]]
+name = "pyparsebluray"
+version = "0.2.0"
+source = { registry = "https://pypi.org/simple" }
+sdist = { url = "https://files.pythonhosted.org/packages/0b/cd/6e5b972ccc111e6741fca54e67cf42865631065da376b0db1a24ccec7102/pyparsebluray-0.2.0.tar.gz", hash = "sha256:a3cd59502a6a8c7e455d37961f5f50f3817ceab4520dee8538343d0035e7eb0e", size = 16709, upload-time = "2026-12-04T19:01:34.277Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/26/51/e15658d525b3a2f65d50e820f261d49e691cca0f588c6f1f8da1923ecdcd/pyparsebluray-0.2.0-py3-none-any.whl", hash = "sha256:baa5f7589e794e97145c171f532fec2286cc0356adc5344a0f02483809f2cfb4", size = 17475, upload-time = "2026-12-04T19:01:33.232Z" },
+]
+
+[[package]]
 name = "pyproject-hooks"
 version = "1.2.0"
 source = { registry = "https://pypi.org/simple" }
@@ -781,7 +790,7 @@ source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "h11" },
     { name = "jh2" },
-    { name = "qh3", marker = "((platform_machine == 'AMD64' and platform_python_implementation == 'CPython') or (platform_machine == 'ARM64' and platform_python_implementation == 'CPython') or (platform_machine == 'aarch64' and platform_python_implementation == 'CPython') or (platform_machine == 'arm64' and platform_python_implementation == 'CPython') or (platform_machine == 'armv7l' and platform_python_implementation == 'CPython') or (platform_machine == 'i686' and platform_python_implementation == 'CPython') or (platform_machine == 'ppc64' and platform_python_implementation == 'CPython') or (platform_machine == 'ppc64le' and platform_python_implementation == 'CPython') or (platform_machine == 'riscv64' and platform_python_implementation == 'CPython') or (platform_machine == 'riscv64gc' and platform_python_implementation == 'CPython') or (platform_machine == 's390x' and platform_python_implementation == 'CPython') or (platform_machine == 'x86' and platform_python_implementation == 'CPython') or (platform_machine == 'x86_64' and platform_python_implementation == 'CPython')) and (sys_platform == 'darwin' or sys_platform == 'linux' or sys_platform == 'win32')" },
+    { name = "qh3", marker = "((platform_machine == 'AMD64' and platform_python_implementation == 'CPython') or (platform_machine == 'ARM64' and platform_python_implementation == 'CPython') or (platform_machine == 'arm64' and platform_python_implementation == 'CPython') or (platform_machine == 'armv7l' and platform_python_implementation == 'CPython') or (platform_machine == 'i686' and platform_python_implementation == 'CPython') or (platform_machine == 'ppc64' and platform_python_implementation == 'CPython') or (platform_machine == 'ppc64le' and platform_python_implementation == 'CPython') or (platform_machine == 'riscv64' and platform_python_implementation == 'CPython') or (platform_machine == 'riscv64gc' and platform_python_implementation == 'CPython') or (platform_machine == 's390x' and platform_python_implementation == 'CPython') or (platform_machine == 'x86' and platform_python_implementation == 'CPython') or (platform_machine == 'x86_64' and platform_python_implementation == 'CPython')) and (sys_platform == 'darwin' or sys_platform == 'linux' or sys_platform == 'win32') or platform_machine == 'aarch64' and platform_python_implementation == 'CPython' and (sys_platform == 'linux' or sys_platform == 'win32')" },
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/0f/dd/da4c654c8b14556e029dd20136c28fd0e40b056fed88cbbe55c1ba2edd7b/urllib3_future-2.24.905.tar.gz", hash = "sha256:bb07b332340f81d38f47080242e4ab0ae46fc3a257666e390b65e47b8d2b10a1", size = 1385778, upload-time = "2026-08-28T08:48:21.237Z" }
 wheels = [
@@ -1281,6 +1290,7 @@ name = "vardefunc"
 source = { editable = "." }
 dependencies = [
     { name = "numpy" },
+    { name = "pyparsebluray" },
     { name = "pytimeconv" },
     { name = "vapoursynth" },
     { name = "vapoursynth-cambi" },
@@ -1300,11 +1310,12 @@ dev = [
 [package.metadata]
 requires-dist = [
     { name = "numpy", specifier = ">=2.5.0" },
+    { name = "pyparsebluray", specifier = ">=0.2.0" },
     { name = "pytimeconv", specifier = ">=0.0.2" },
     { name = "vapoursynth", specifier = ">=79" },
     { name = "vapoursynth-cambi", specifier = ">=1.4.0" },
     { name = "vapoursynth-zsmooth", specifier = ">=0.20.0" },
-    { name = "vsjetpack", extras = ["denoise"], specifier = "~=3.0.0" },
+    { name = "vsjetpack", extras = ["denoise"], specifier = ">=3.0.0" },
 ]
 
 [package.metadata.requires-dev]

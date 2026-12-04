@@ -20,11 +20,12 @@ dynamic = ["version"]
 
 dependencies = [
     "numpy>=2.5.0",
+    "pyparsebluray>=0.2.0",
     "pytimeconv>=0.0.2",
     "VapourSynth>=79",
     "vapoursynth-cambi>=1.4.0",
     "vapoursynth-zsmooth>=0.20.0",
-    "vsjetpack[denoise]~=3.0.0",
+    "vsjetpack[denoise]>=3.0.0",
 ]
 
 [dependency-groups]
@@ -114,7 +115,10 @@ preset = "strict"
 min-severity = "info"
 
 [tool.pyrefly.errors]
+missing-override-decorator = "error"
 redundant-cast = "error"
 implicit-any-lambda = "ignore"
 no-any-return = "error"
 no-any-return-explicit = "ignore"
+untyped-function-decorator = "error"
+untyped-class-decorator = "error"
