@@ -1,9 +1,11 @@
 from __future__ import annotations
 
-from collections.abc import Sequence
+import threading
+from collections import OrderedDict, UserDict
+from collections.abc import ItemsView, Iterator, KeysView, Sequence, ValuesView
 from fractions import Fraction
 from os import PathLike
-from typing import Any, Self, override
+from typing import Any, Self, overload, override
 
 import numpy as np
 from jetpytools import StrictRange
@@ -79,3 +81,77 @@ class DuplicateFrame(int):
     @override
     def __floordiv__(self, x: int) -> DuplicateFrame:
         return DuplicateFrame(self, dup=self.dup // x)
+
+
+class LRUCache[K, V](UserDict[K, V]):
+    # pyrefly: ignore[bad-override-mutable-attribute]
+    data: OrderedDict[K, V]
+
+    def __init__(self, cache_size: int = 10) -> None:
+        super().__init__()
+        self.data = OrderedDict[K, V]()
+        self.cache_size = cache_size
+        self.lock = threading.RLock()
+
+    @override
+    def __getitem__(self, key: K) -> V:
+        with self.lock:
+            val = self.data[key]
+            self.data.move_to_end(key)
+            return val
+
+    @override
+    def __setitem__(self, key: K, item: V) -> None:
+        with self.lock:
+            self.data[key] = item
+            self.data.move_to_end(key)
+            while len(self.data) > self.cache_size:
+                self.data.popitem(last=False)
+
+    @override
+    def __delitem__(self, key: K) -> None:
+        with self.lock:
+            del self.data[key]
+
+    @overload
+    def get(self, key: K, default: None = None) -> V | None: ...
+    @overload
+    def get(self, key: K, default: V) -> V: ...
+    @overload
+    def get[T](self, key: K, default: T) -> V | T: ...
+    @override
+    def get(self, key: K, default: object = None) -> object:
+        with self.lock:
+            try:
+                return self[key]
+            except KeyError:
+                return default
+
+    @override
+    def __iter__(self) -> Iterator[K]:
+        with self.lock:
+            return iter(self.data.copy())
+
+    def __reversed__(self) -> Iterator[K]:
+        with self.lock:
+            return reversed(self.data.copy())
+
+    @override
+    def keys(self) -> KeysView[K]:
+        with self.lock:
+            return self.data.copy().keys()
+
+    @override
+    def values(self) -> ValuesView[V]:
+        with self.lock:
+            return self.data.copy().values()
+
+    @override
+    def items(self) -> ItemsView[K, V]:
+        with self.lock:
+            return self.data.copy().items()
+
+    @override
+    def clear(self) -> None:
+        with self.lock:
+            self.data.clear()

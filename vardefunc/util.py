@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from bisect import bisect_right
 from collections.abc import Callable, Iterable, MutableSequence, Sequence
 from contextlib import suppress
 from fractions import Fraction
@@ -16,12 +17,13 @@ from pytimeconv import Convert
 from vstools import ClipsCache, FrameRangeN, FrameRangesN, core, vs
 from vstools.functions.ranges import _RangesCallBack
 
-from .types import AnyInt, DuplicateFrame, Range, Trim, VNumpy
+from .types import AnyInt, DuplicateFrame, LRUCache, Range, Trim, VNumpy
 
 __all__ = [
     "MutableVideoNode",
     "adjust_audio_frames",
     "adjust_clip_frames",
+    "lazy_filter",
     "normalise_ranges",
     "ranges_to_indices",
     "select_frames",
@@ -437,3 +439,63 @@ class MutableVideoNode(MutableSequence[vs.VideoNode]):
     def to_node(self) -> vs.VideoNode:
         self._normalize_inner_list()
         return select_frames(self.all_nodes, self.indices)
+
+
+def lazy_filter(
+    source: vs.VideoNode,
+    ranges: Sequence[tuple[FrameRangeN | FrameRangesN, Callable[[], vs.VideoNode]]],
+    cache_size: int,
+    *,
+    clear_margin: int | None = None,
+) -> vs.VideoNode:
+    """
+    Apply filters to frame ranges, and only build each filter when a frame of its range is requested.
+
+    The ranges must not overlap. Every filtered clip must have the same format, size and length as `source`.
+
+    :param source:          Input clip.
+    :param ranges:          Pairs of frame ranges and functions that return the filtered clip for these ranges.
+    :param cache_size:      Maximum number of filtered clips kept in memory.
+    :param clear_margin:    Free the filtered clip of a range once a frame this many frames after
+                            the end of that range is requested. Use it for sequential processing, like encoding.
+                            Frames are not requested in strict order, so a value of at least
+                            `core.num_threads` plus the temporal radius of the filters after this one is safer.
+                            If a dropped range is requested again, its filter is built again.
+    :return:                Clip with the filtered ranges.
+    """
+    if not ranges:
+        return source
+
+    entries = list[tuple[range, Callable[[], vs.VideoNode]]]()
+    for frange, rfunc in ranges:
+        for start, stop in normalise_ranges(source, frange, norm_dups=False):
+            entries.append((range(start, stop), rfunc))
+
+    entries.sort(key=lambda e: e[0].start)
+
+    for (a, _), (b, _) in pairwise(entries):
+        if a.stop > b.start:
+            raise ValueError(f"lazy_filter: ranges {a} and {b} overlap")
+
+    starts = [r.start for r, _ in entries]
+    cache = LRUCache[range, vs.VideoNode](cache_size=cache_size)
+
+    def func(n: int) -> vs.VideoNode:
+        if clear_margin is not None:
+            limit = n - clear_margin
+            for passed in cache:
+                if passed.stop <= limit:
+                    del cache[passed]
+
+        if (i := bisect_right(starts, n) - 1) < 0:
+            return source
+
+        rng, rfunc = entries[i]
+        if n not in rng:
+            return source
+
+        if (node := cache.get(rng)) is None:
+            cache[rng] = node = rfunc()
+        return node
+
+    return core.std.FrameEval(source, func)
