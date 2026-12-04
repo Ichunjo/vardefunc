@@ -449,6 +449,7 @@ def based_denoise(
 
     if 0 in planes:
         bm3dd = bd.bm3d.apply_filter(y, tr=tr, sigma=sigma, ref=get_y(mc), **bm3d_args) if bd.bm3d.is_selected() else y
+        bm3dd = bm3dd.std.GPUDownload() if bm3dd.gpu_resident else bm3dd
     else:
         bm3dd = y
 
