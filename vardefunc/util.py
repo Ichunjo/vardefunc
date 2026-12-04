@@ -209,24 +209,28 @@ def normalise_ranges(
 
         nranges.add((start, end))
 
-    out = sorted(nranges)
+    # An end of None means "until the end", so it sorts after every int end.
+    out = sorted(nranges, key=lambda r: (r[0], inf if r[1] is None else r[1]))
 
     if norm_dups:
-        nranges_d = dict(out)
-        nranges_rev = sorted(nranges_d.items(), reverse=True)
+        # Interval merge: compare each range with the merged result so far, not with its old neighbour.
+        # Ranges that overlap or touch (start == previous end) are merged.
+        merged = list[tuple[int, int | None]]()
 
-        for (start1, end1), (start2, end2) in pairwise(nranges_rev):
-            if end1 is None or end2 is None:
-                continue
+        for start, end in out:
+            if merged:
+                prev_start, prev_end = merged[-1]
 
-            if start2 < start1 <= end2 < end1:
-                nranges_d[start2] = max(end1, nranges_d[start1], key=lambda x: x if x is not None else inf)
-                del nranges_d[start1]
+                if prev_end is None:
+                    continue
 
-            if start2 < start1 and end1 <= end2:
-                del nranges_d[start1]
+                if start <= prev_end:
+                    merged[-1] = (prev_start, None if end is None else max(prev_end, end))
+                    continue
 
-        out = list(nranges_d.items())
+            merged.append((start, end))
+
+        out = merged
 
     return out
 
