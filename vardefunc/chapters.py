@@ -7,6 +7,8 @@ from typing import NamedTuple, Self, overload, override
 from pyparsebluray import mpls
 from pyparsebluray.mpls.playlist_mark import PlaylistMark
 
+__all__ = ["MPLS_TICKS_PER_SECOND", "ChapterEntry", "ChapterList"]
+
 MPLS_TICKS_PER_SECOND = 45000
 
 
