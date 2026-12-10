@@ -30,7 +30,7 @@ dependencies = [
 
 [dependency-groups]
 dev = [
-    "ruff==0.17.6",
+    "ruff==0.17.7",
     "vsstubs>=2.3.0",
     "vapoursynth-fmtconv",
     "vapoursynth-ffms2",
